@@ -18,6 +18,8 @@
   --line:rgba(60,40,20,.09); --line-2:rgba(60,40,20,.17); --field:rgba(255,255,255,.72); --solid:#FFFCF7; --brand:#682127;
   --shadow:0 26px 54px -32px rgba(70,40,12,.42),0 2px 8px -4px rgba(70,40,12,.12);
   --shadow-lg:0 40px 80px -40px rgba(70,40,12,.55),0 4px 16px -6px rgba(70,40,12,.16);
+  /* Working cards: Apple's store-card shadow, one layer of black at 8%, 16% on hover. Glass keeps the foil shadows above. */
+  --card-shadow:2px 4px 12px rgba(0,0,0,.08); --card-hover:2px 4px 16px rgba(0,0,0,.16); --card-move:scale(1.01); --card-t:.3s;
   --glow-a:rgba(214,170,92,.30); --glow-b:rgba(104,33,39,.14); --grain-op:.05;
   --good:#2D7A55; --good-soft:rgba(45,122,85,.12); --warn:#A3640A; --warn-soft:rgba(190,120,20,.14); --bad:#B0373A; --bad-soft:rgba(176,55,58,.11); --on-bad:#fff;
   --inv-bg:#231B16; --inv-fg:#F7F0E6; --scrim:rgba(30,18,10,.34);
@@ -40,6 +42,7 @@
   --line:rgba(255,236,214,.11); --line-2:rgba(255,236,214,.2); --field:rgba(255,240,232,.06); --solid:#1C1013; --brand:#F2E8C6;
   --shadow:0 30px 60px -30px rgba(0,0,0,.85),0 2px 10px -4px rgba(0,0,0,.5);
   --shadow-lg:0 40px 90px -36px rgba(0,0,0,.95),0 4px 18px -6px rgba(0,0,0,.6);
+  --card-shadow:0 1px 2px rgba(40,25,10,.04),0 12px 28px -22px rgba(40,25,10,.25); --card-hover:var(--shadow-lg); --card-move:translateY(-2px); --card-t:.2s;
   --glow-a:rgba(216,170,96,.13); --glow-b:rgba(150,36,48,.30); --grain-op:.07;
   --good:#6FD1A0; --good-soft:rgba(111,209,160,.12); --warn:#F0B655; --warn-soft:rgba(240,182,85,.13); --bad:#FF8F8F; --bad-soft:rgba(255,143,143,.12); --on-bad:#3A0909;
   --inv-bg:#F2E8C6; --inv-fg:#3A1015; --scrim:rgba(0,0,0,.55);
@@ -58,6 +61,7 @@
   --line:rgba(255,236,214,.11); --line-2:rgba(255,236,214,.2); --field:rgba(255,240,232,.06); --solid:#1C1013; --brand:#F2E8C6;
   --shadow:0 30px 60px -30px rgba(0,0,0,.85),0 2px 10px -4px rgba(0,0,0,.5);
   --shadow-lg:0 40px 90px -36px rgba(0,0,0,.95),0 4px 18px -6px rgba(0,0,0,.6);
+  --card-shadow:0 1px 2px rgba(40,25,10,.04),0 12px 28px -22px rgba(40,25,10,.25); --card-hover:var(--shadow-lg); --card-move:translateY(-2px); --card-t:.2s;
   --glow-a:rgba(216,170,96,.13); --glow-b:rgba(150,36,48,.30); --grain-op:.07;
   --good:#6FD1A0; --good-soft:rgba(111,209,160,.12); --warn:#F0B655; --warn-soft:rgba(240,182,85,.13); --bad:#FF8F8F; --bad-soft:rgba(255,143,143,.12); --on-bad:#3A0909;
   --inv-bg:#F2E8C6; --inv-fg:#3A1015; --scrim:rgba(0,0,0,.55);
@@ -151,8 +155,8 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--edge);border-radius:var(--r)}
 .foil{border:1px solid transparent;background:linear-gradient(var(--glass-hi),var(--glass-hi)) padding-box,linear-gradient(135deg,var(--gold-line),transparent 38%,transparent 62%,var(--gold-line)) border-box}
 .card{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.card-btn{text-align:left;width:100%;transition:transform .2s,box-shadow .2s}
-.card-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg),inset 0 1px 0 var(--edge)}
+.card-btn{text-align:left;width:100%;transition:transform var(--card-t),box-shadow var(--card-t)}
+.card-btn:hover{transform:var(--card-move);box-shadow:var(--card-hover),inset 0 1px 0 var(--edge)}
 .card-btn:active{transform:scale(.99)}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-h .eyebrow{display:flex;align-items:center;gap:8px}
@@ -513,7 +517,7 @@ body.sheet-open .snack.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.gate-card{animation:none}}
 
 /* ---------- quieter working surfaces (glass stays for navigation and overlays) ---------- */
-.plain{background:var(--solid);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:0 1px 2px rgba(40,25,10,.04),0 12px 28px -22px rgba(40,25,10,.25)}
+.plain{background:var(--solid);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:var(--card-shadow)}
 .card.plain{padding:18px 20px}
 body.in-event .ambient i{animation:none}
 .countdown b{font-size:clamp(56px,13vw,86px);text-shadow:0 0 30px var(--glow-a)}
